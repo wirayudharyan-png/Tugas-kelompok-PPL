@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokédex Rest Client</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Pokédex</h1>
+    <nav>
+      <a href="#/list" data-p="list">Daftar</a>
+      <a href="#/search" data-p="search">Cari</a>
+      <a href="#/types" data-p="types">Tipe</a>
+      <a href="#/favorites" data-p="favorites">Favorit</a>
+    </nav>
+  </header>
+  <main id="app"></main>
+  <footer>Data dari <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a></footer>
+  <!-- Urutan penting: api.js dulu, app.js terakhir -->
+  <script src="js/api.js"></script>
+  <script src="js/pages/list.js"></script>
+  <script src="js/pages/search.js"></script>
+  <script src="js/pages/types.js"></script>
+  <script src="js/pages/favorites.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
