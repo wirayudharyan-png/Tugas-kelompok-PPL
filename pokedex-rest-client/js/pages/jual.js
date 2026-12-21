@@ -3,10 +3,12 @@ App.pages.jual = async (el) => {
     <h2>Jual Pokémon</h2>
     <form id="form-jual">
       <label>Nama Pokémon</label>
-      <input type="text" id="nama-pokemon" placeholder="Masukkan nama Pokémon" required>
+      <input type="text" id="nama-pokemon"
+        placeholder="Masukkan nama Pokémon" required>
 
       <label>Jumlah</label>
-      <input type="number" id="jumlah" min="1" value="1" required>
+      <input type="number" id="jumlah"
+        min="1" value="1" required>
 
       <button type="submit">Jual Pokémon</button>
     </form>
@@ -17,10 +19,11 @@ App.pages.jual = async (el) => {
     e.preventDefault();
 
     const nama = document.getElementById('nama-pokemon').value;
-    const jumlah = document.getElementById('jumlah').value;
+    const jumlah = Number(document.getElementById('jumlah').value);
 
     const data = JSON.parse(localStorage.getItem('jualPokemon') || '[]');
     data.push({ nama, jumlah });
+
     localStorage.setItem('jualPokemon', JSON.stringify(data));
 
     document.getElementById('hasil-jual').innerHTML =
