@@ -14,9 +14,25 @@ App.getType = (name) => App.get(`${App.BASE}/type/${name}`);
 
 App.idFromUrl = (u) => u.split('/').filter(Boolean).pop();
 App.art = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
-App.card = (id, name) =>
-  `<a class="card" href="#/detail/${id}"><img loading="lazy" src="${App.art(id)}" alt="${name}"><h3>${name}</h3><small>#${id}</small></a>`;
+App.price = (id) => {
+  const pokemonId = Number(id);
 
+  // Harga otomatis berdasarkan ID Pokémon
+  return 50000 + (pokemonId % 50) * 10000;
+};
+
+App.card = (id, name) => {
+  const harga = App.price(id);
+
+  return `
+    <a class="card" href="#/detail/${id}">
+      <img loading="lazy" src="${App.art(id)}" alt="${name}">
+      <h3>${name}</h3>
+      <small>#${id}</small>
+      <p><strong>Harga: Rp${harga.toLocaleString('id-ID')}</strong></p>
+    </a>
+  `;
+};
 App.favs = {
   all() { try { return JSON.parse(localStorage.getItem('favs') || '[]'); } catch { return []; } },
   has(id) { return this.all().some((f) => f.id == id); },
